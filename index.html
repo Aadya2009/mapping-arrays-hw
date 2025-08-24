@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head><title>mapping arrays</title></head>
+    <style>
+        body{
+            background-color: rgb(177, 223, 238);
+        }
+        h2{
+            color: cornflowerblue;
+        }
+        p{
+            color:rgb(25, 31, 88);
+        }
+    </style>
+<body>
+    <h2>Javascript array sort</h2>
+    <p>Click the button to sort the arrays</p>
+    <button onclick="ascending()">Ascending order</button>
+    <button onclick="descending()">Descending order</button>
+    <p id="result"></p>
+    <script>
+        var points= [1,10,90,27];
+        document.getElementById("result").innerHTML =points;
+        function ascending(){
+            points.sort(function(a,b){return a-b});
+            document.getElementById("result").innerHTML=points;
+        }
+          function descending() {
+                points.sort(function (a, b) { return b-a });
+                document.getElementById("result").innerHTML = points;
+            }
+    </script>
+    <p>Multiply every element in the array with 10:</p>
+    <p id="product_value"></p>
+    <script>
+        var numbers=[3,76,34,89];
+        function myFunction(num){
+            return num * 10;
+        }
+        var newarray = numbers.map(myFunction);
+        document.getElementById("product_value").innerHTML = newarray;
+    </script>
+    <p>Click the button for evaluation</p>
+    <button onclick="myMultiplication()">Try it</button>
+    <p id="answer"></p>
+    <script>
+        function myMultiplication(){
+            var x=10;
+            var y=30;
+            var a=eval("x+y") + "<br>";
+            var b= eval("2*2") + "<br>";
+            var c= eval("y-x") + "<br>";
+            var res= a+b+c;//concatenates the string
+            document.getElementById("answer").innerHTML= res;
+        }
+    </script>
+</body>
+    </html>
